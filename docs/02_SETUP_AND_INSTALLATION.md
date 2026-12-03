@@ -231,7 +231,7 @@ python main.py
 ```bash
 cd frontend
 npm run dev
-# Web application available at http://localhost:3000
+# Web application available at http://localhost:3001
 ```
 
 #### Production Mode
@@ -239,7 +239,7 @@ npm run dev
 cd frontend
 npm run build
 npm start
-# Production server available at http://localhost:3000
+# Production server available at http://localhost:3001
 ```
 
 ### Starting the Streamlit Orchestrator UI
