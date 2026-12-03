@@ -11,7 +11,7 @@ from backend.db.client import get_db
 from backend.services.qualys_service import query_by_qids
 from backend.services.exploit_service import run_exploit_agent
 from backend.db.queries import upsert_cve_exploitability, get_cve_exploitability, get_asset_criticality_by_ip
-from main_config.llm_manager import get_master_llm, get_next_llm, _is_rate_limit_error, GROQ_API_KEYS, GEMINI_API_KEYS, GROQ_MODELS, GEMINI_MODELS, USE_GROQ, USE_GEMINI
+from main_config.llm_manager import get_master_llm, get_next_llm, _is_rate_limit_error
 
 logger = logging.getLogger(__name__)
 
