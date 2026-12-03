@@ -83,7 +83,7 @@ graph TD
 | Command / Script | Description |
 |------------------|-------------|
 | `python main.py` | Starts the production FastAPI server on `http://0.0.0.0:8002`. |
-| `cd frontend && npm run dev` | Runs the Next.js development web UI on `http://localhost:3001`. |
+| `cd frontend && npm run dev` | Runs the Next.js development web UI on `http://localhost:3002`. |
 | `streamlit run report.py --server.port 8502` | Runs the Streamlit interactive vulnerability report processing suite. |
 | `python asset_agent.py` | Interactive CLI for standalone Asset Criticality and Risk Scoring. |
 | `python passive_recon.py -d <domain>` | CLI for domain DNS/subdomain passive asset discovery. |

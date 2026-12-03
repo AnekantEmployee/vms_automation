@@ -128,5 +128,5 @@ npm run build
 # Start production server
 npm run start
 ```
-By default, the frontend binds to port 3001 (`http://localhost:3001`).
+By default, the frontend binds to port 3002 (`http://localhost:3002`).
 
