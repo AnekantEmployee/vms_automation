@@ -32,7 +32,7 @@ Get-ChildItem logs/ | Sort-Object LastWriteTime -Descending | Select-Object -Fir
 |-----------------|------------|----------------|
 | **`ResourceExhausted: 429 Resource has been exhausted (e.g. check quota)`** | Google Gemini API per-minute or daily quota exceeded on active key. | 1. Add backup Gemini keys in `.env` (`GOOGLE_API_KEY_1` to `10`).<br>2. Enable Groq fallback by setting `USE_GROQ=True` and providing `GROQ_API_KEY`.<br>3. Lower `LLM_RATE_LIMIT_PER_MINUTE` to `30`. |
 | **`nmap.PortScannerError: 'nmap program was not found in path'`** | Nmap binary is not installed or not in system PATH. | Install Nmap and add `C:\Program Files (x86)\Nmap` to Windows System PATH. Restart terminal. |
-| **`supabase.exceptions.PostgrestAPIError: relation "qualys_scans" does not exist`** | Supabase database is connected but table migrations have not been applied. | Run `python test_db_connection.py` to inspect connectivity and apply table schema from [`08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md). |
+| **`supabase.exceptions.PostgrestAPIError: relation "qualys_scans" does not exist`** | SQLite database is connected but table migrations have not been applied. | Run `python test_db_connection.py` to inspect connectivity and apply table schema from [`08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md). |
 | **`GitHub API rate limit exceeded (403 Forbidden)`** | Anonymous GitHub API calls are limited to 60/hour. | Set `GITHUB_TOKEN=ghp_...` in `.env` to raise limit to 5,000 requests/hour. |
 | **`WebSocket connection to 'ws://localhost:8001/ws' failed`** | FastAPI backend is not running or blocked by local firewall. | 1. Ensure `python main.py` is running.<br>2. Verify port 8001 is listening (`netstat -ano \| findstr 8001`).<br>3. Check CORS origins in `main.py`. |
 | **`Excel parsing error / BadZipFile: File is not a zip file`** | Uploaded file is corrupted or is a legacy binary `.xls` rather than modern `.xlsx`. | Re-save the file as standard `.xlsx` (Excel Workbook) or `.csv` before uploading. |
@@ -57,7 +57,7 @@ for f in glob.glob('cache/*.json') + glob.glob('backend/core/cache/*.json'):
 ### 3.2 Database Backup & Retention
 For high-volume scanning environments:
 - Archive older `qualys_scans` and `qualys_rows` older than 180 days.
-- Regularly monitor Supabase project storage quotas.
+- Regularly monitor SQLite project storage quotas.
 
 ---
 
@@ -84,6 +84,6 @@ python check_api_limit.py
 > Ensure `.env`, `.env.local`, and sensitive credential files remain in `.gitignore`.
 > Rotate API tokens immediately if accidental exposure occurs.
 
-- **Supabase Service Keys**: Keep administrative service keys restricted to the backend service. Only expose `anon` public keys to the frontend Next.js application.
+- **SQLite Service Keys**: Keep administrative service keys restricted to the backend service. Only expose `anon` public keys to the frontend Next.js application.
 - **Nmap Execution Safety**: Ensure Nmap scans are only directed at authorized IP ranges and assets within your organization's scope of work.
 

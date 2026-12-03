@@ -143,9 +143,9 @@ VULNERS_API_KEY=
 # ==========================================
 # 3. DATABASE & PERSISTENCE
 # ==========================================
-# Supabase PostgreSQL API Endpoint & Service Key
-SUPABASE_URL=https://your-project-id.supabase.co
-SUPABASE_KEY=eyJh...
+# SQLite API Endpoint & Service Key
+SQLITE_DB_PATH=data/vms.db
+# Local SQLite database file is auto-created at data/vms.db
 
 # Redis Connection URL (For background job queues)
 REDIS_URL=redis://localhost:6379/0
@@ -170,7 +170,7 @@ cd frontend
 npm install
 
 # Setup frontend environment file (.env.local)
-# Set your backend API URL and Supabase URL/Key
+# Set your backend API URL and SQLite URL/Key
 ```
 
 `frontend/.env.local`:
@@ -178,8 +178,7 @@ npm install
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:8001/api
 NEXT_PUBLIC_WS_URL=ws://localhost:8001/ws
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJh...
+NEXT_PUBLIC_SQLITE_DB_PATH=data/vms.db
 ```
 
 ---
@@ -194,7 +193,7 @@ Verify your environment configuration before running jobs:
 python test_db_connection.py
 ```
 
-*Expected Output: Confirms DNS resolution and successful authentication with Supabase tables.*
+*Expected Output: Confirms DNS resolution and successful authentication with SQLite tables.*
 
 ### 2. API Key Quota & Verification Check
 

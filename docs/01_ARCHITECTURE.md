@@ -58,7 +58,7 @@ flowchart TD
     end
 
     subgraph Persistence_and_Storage
-        SUPA[(Supabase PostgreSQL Database)]
+        SUPA[(SQLite Database)]
         DISK_CACHE[(Local JSON Disk Cache)]
         LOGS[(Structured JSONL Logs)]
     end
@@ -111,7 +111,7 @@ vms_automation/
 │   ├── core/                 # Core domain algorithms
 │   │   ├── asset_criticality/ # IP intelligence, Nmap, risk and role scoring
 │   │   └── exploit_search/    # Exploit-DB, GitHub, PacketStorm, Vulners connectors
-│   ├── db/                   # Database client (Supabase) and SQL queries
+│   ├── db/                   # Database client (SQLite) and SQL queries
 │   ├── queue/                # Redis background queue abstraction
 │   ├── routes/               # API route definitions (assets, qualys, exploit, recon, ws)
 │   └── services/             # High-level business flows (QualysProcessor, AttackChain)
@@ -144,7 +144,7 @@ vms_automation/
 ### 4.1 Qualys Report Ingestion & Enrichment Flow
 
 1. **Ingestion**: The user uploads a Qualys Excel/CSV report through the frontend (`/api/upload` or `/api/qualys/upload`) or launches `report.py`.
-2. **Session Initialization**: The backend creates a scan session record in Supabase with status `queued` or `processing`. Each vulnerability row is extracted into individual row records.
+2. **Session Initialization**: The backend creates a scan session record in SQLite with status `queued` or `processing`. Each vulnerability row is extracted into individual row records.
 3. **Multi-Threaded CVE Resolution**:
    - `enhanced_cve_search/improved_cve_search.py` parses the vulnerability title and description.
    - Generates semantic search queries using LLM or rule-based heuristics.
@@ -158,7 +158,7 @@ vms_automation/
    - Concurrently checks GitHub for public PoC exploits, queries Exploit-DB, PacketStorm, and Vulners.
    - Evaluates whether weaponized, active, or theoretical exploit code exists.
 6. **Persistence & Streaming**:
-   - Processed findings are committed to Supabase (`qualys_rows`).
+   - Processed findings are committed to SQLite (`qualys_rows`).
    - Progress events are pushed over WebSockets (`/ws`) to update the frontend progress bars in real time.
 7. **Export Generation**:
    - Clean, formatted Excel reports are produced with dynamic prioritization matrices, TruRisk calculations, and SLA status indicators.
@@ -187,5 +187,5 @@ vms_automation/
 - **Rate-Limit Throttling & Key Rotation**: Handled transparently by `main_config/llm_manager.py`. Up to 10 Gemini API keys and 4 Groq API keys are monitored in a round-robin rotation pool with exponential backoff on `429 Too Many Requests`.
 - **Two-Tier Caching**:
   - **Memory/Disk Cache**: SHA256 hashed queries stored in `/cache/*.json` with configurable TTL (default 24h) to avoid duplicate API calls to NVD and Shodan.
-  - **Database Persistence**: Supabase stores finalized asset evaluations and exploit summaries to ensure instant query times for previously scanned assets.
+  - **Database Persistence**: SQLite stores finalized asset evaluations and exploit summaries to ensure instant query times for previously scanned assets.
 

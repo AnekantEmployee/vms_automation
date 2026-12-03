@@ -21,4 +21,3 @@ uvicorn[standard]
 openpyxl
 redis
 python-multipart
-supabase

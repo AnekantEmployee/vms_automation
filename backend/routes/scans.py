@@ -26,7 +26,7 @@ def list_scans():
         if "getaddrinfo" in error_msg or "DNS" in error_msg:
             raise HTTPException(
                 status_code=503,
-                detail="Database connection failed: Check internet/DNS connectivity to Supabase"
+                detail="Database connection failed: Unable to access local SQLite database"
             )
         raise HTTPException(status_code=500, detail=f"Database error: {error_msg}")
     

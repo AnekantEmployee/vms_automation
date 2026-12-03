@@ -1,10 +1,10 @@
 # 08 — Database, Caching & Data Persistence
 
-VMS Automation utilizes a hybrid persistence architecture combining **Supabase (PostgreSQL)** for transactional data, **Redis** for distributed asynchronous queues, and **Local JSON Disk Caches** for API acceleration.
+VMS Automation utilizes a hybrid persistence architecture combining **SQLite (PostgreSQL)** for transactional data, **Redis** for distributed asynchronous queues, and **Local JSON Disk Caches** for API acceleration.
 
 ---
 
-## 1. Supabase PostgreSQL Schema & Table Design
+## 1. SQLite Schema & Table Design
 
 All SQL queries are centralized in `backend/db/queries.py` and connected through `backend/db/client.py`.
 

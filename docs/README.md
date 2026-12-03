@@ -31,7 +31,7 @@ This documentation suite is organized into 10 dedicated, deep-dive modules store
 | 05 | **Threat Intel & CVE Engines** | [`docs/05_CVE_AND_EXPLOIT_ENGINES.md`](05_CVE_AND_EXPLOIT_ENGINES.md) | NVD NIST, CVE.org, OSV DB, Tavily search, Exploit-DB, PacketStorm, GitHub scraper, and semantic similarity scoring. |
 | 06 | **Asset Discovery & Scanning** | [`docs/06_ASSET_CRITICALITY_AND_RECON.md`](06_ASSET_CRITICALITY_AND_RECON.md) | Passive domain recon, DNS resolver, Nmap scan engine, IP intelligence (Shodan/AbuseIPDB), and role inference. |
 | 07 | **Frontend Architecture** | [`docs/07_FRONTEND_APPLICATION.md`](07_FRONTEND_APPLICATION.md) | Next.js 15 App Router, React 18, Tailwind CSS, Zustand stores, WebSocket listener, and dynamic route hierarchy. |
-| 08 | **Database & Caching Schema** | [`docs/08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md) | Supabase PostgreSQL tables, schemas, relations, JSON caching layer, and Redis task queues. |
+| 08 | **Database & Caching Schema** | [`docs/08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md) | SQLite tables, schemas, relations, JSON caching layer, and Redis task queues. |
 | 09 | **Reporting & PPT Automation** | [`docs/09_REPORTING_AND_PPTX.md`](09_REPORTING_AND_PPTX.md) | Excel report enrichment engine (`utils/export_excel.py`), slide-by-slide PowerPoint generation (`vms_ppt/`), and color palettes. |
 | 10 | **Operations & Troubleshooting** | [`docs/10_OPERATIONS_AND_TROUBLESHOOTING.md`](10_OPERATIONS_AND_TROUBLESHOOTING.md) | Production operations, API quota limits, troubleshooting matrix, failure modes, and developer FAQ. |
 
@@ -70,7 +70,7 @@ graph TD
     end
 
     subgraph Persistence & Caching
-        API --> Supabase[(Supabase PostgreSQL)]
+        API --> SQLite[(SQLite)]
         API --> Redis[(Redis Queue)]
         CoreModules --> FileCache[(Local JSON Disk Cache)]
     end
@@ -88,7 +88,7 @@ graph TD
 | `python asset_agent.py` | Interactive CLI for standalone Asset Criticality and Risk Scoring. |
 | `python passive_recon.py -d <domain>` | CLI for domain DNS/subdomain passive asset discovery. |
 | `python -m vms_ppt.main_ppt` | Generates executive vulnerability presentation decks. |
-| `python test_db_connection.py` | Tests connectivity to Supabase and verifies table readiness. |
+| `python test_db_connection.py` | Tests connectivity to SQLite and verifies table readiness. |
 | `python test_cve_search.py` | Verifies CVE lookup and semantic search query generation. |
 | `python test_nmap_results.py` | Validates Nmap XML/JSON parsing against real test payloads. |
 
@@ -97,9 +97,9 @@ graph TD
 ## 5. Developer Handover Checklist
 
 When taking over this project, execute this onboarding routine in order:
-- [ ] Read [`01_ARCHITECTURE.md`](01_ARCHITECTURE.md) to understand data flow between UI, API, Supabase, and AI agents.
+- [ ] Read [`01_ARCHITECTURE.md`](01_ARCHITECTURE.md) to understand data flow between UI, API, SQLite, and AI agents.
 - [ ] Follow [`02_SETUP_AND_INSTALLATION.md`](02_SETUP_AND_INSTALLATION.md) to configure your `.env` file and install required dependencies.
-- [ ] Run `python test_db_connection.py` to ensure Supabase database credentials are valid.
+- [ ] Run `python test_db_connection.py` to ensure SQLite database credentials are valid.
 - [ ] Run `python check_api_limit.py` to test your Google Gemini and Groq API keys.
 - [ ] Launch both backend (`python main.py`) and frontend (`cd frontend && npm run dev`) and execute a test scan upload using sample reports in `/input`.
 - [ ] Review [`10_OPERATIONS_AND_TROUBLESHOOTING.md`](10_OPERATIONS_AND_TROUBLESHOOTING.md) for known edge cases, API rate-limiting handling, and common troubleshooting steps.

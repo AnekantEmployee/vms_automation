@@ -12,7 +12,7 @@ The backend of VMS Automation is built using **FastAPI** (`main.py`) paired with
   - `backend/routes/`: Thin controller layer validating payloads with Pydantic.
   - `backend/services/`: Thick orchestration layer managing CrewAI, LangChain, threads, and Excel parsing.
   - `backend/core/`: Domain logic for asset criticality, Nmap execution, and exploit searches.
-  - `backend/db/`: Supabase query layer with thread-safe client caching.
+  - `backend/db/`: SQLite query layer with thread-safe client caching.
 
 ---
 
@@ -28,7 +28,7 @@ The backend of VMS Automation is built using **FastAPI** (`main.py`) paired with
 ### 2.2 Upload & File Ingestion
 - **`POST /api/upload`**
   - **Description**: Accepts an uploaded Excel (`.xlsx`) or CSV file (`file: UploadFile`).
-  - **Process**: Reads binary content via `excel_processor.py`, parses columns, persists scan session metadata into Supabase, and schedules background row processing.
+  - **Process**: Reads binary content via `excel_processor.py`, parses columns, persists scan session metadata into SQLite, and schedules background row processing.
   - **Returns**: `{ "scan_id": "uuid", "total_assets": 120, "filename": "BSIRaw.xlsx" }`.
 
 ---
@@ -149,7 +149,7 @@ The orchestration engine for vulnerability reports:
 - Parses Excel/CSV into normalized Python dictionaries.
 - Invokes `run_risk_agent(row)` which uses CrewAI to synthesize risk profiles.
 - Executes `ImprovedRemediationAgent` to create customized mitigation paths.
-- Writes real-time updates directly into Supabase while emitting WebSocket events.
+- Writes real-time updates directly into SQLite while emitting WebSocket events.
 
 ### `backend/services/attack_chain_service.py`
 - Groups all vulnerabilities discovered on a given target IP.
