@@ -25,13 +25,13 @@ This documentation suite is organized into 10 dedicated, deep-dive modules store
 | # | Document | File Path | Focus Area |
 |---|----------|-----------|------------|
 | 01 | **Architecture & System Design** | [`docs/01_ARCHITECTURE.md`](01_ARCHITECTURE.md) | High-level system topology, module relationships, data flow diagrams, concurrency models, and tech stack. |
-| 02 | **Environment & Setup Guide** | [`docs/02_SETUP_AND_INSTALLATION.md`](02_SETUP_AND_INSTALLATION.md) | Local prerequisites (Python 3.11+, Node.js 18+, Nmap, Redis), `.env` credential setup, and quickstart commands. |
+| 02 | **Environment & Setup Guide** | [`docs/02_SETUP_AND_INSTALLATION.md`](02_SETUP_AND_INSTALLATION.md) | Local prerequisites (Python 3.11+, Node.js 18+, Nmap), `.env` credential setup, and quickstart commands. |
 | 03 | **Backend Architecture & APIs** | [`docs/03_BACKEND_API.md`](03_BACKEND_API.md) | FastAPI route inventory, request/response models, background task lifecycles, and WebSocket telemetry. |
 | 04 | **AI Multi-Agent Pipeline** | [`docs/04_AI_AGENT_PIPELINES.md`](04_AI_AGENT_PIPELINES.md) | CrewAI and LangChain agents (Risk, Remediation, Attack Chain, Role Inference), prompt designs, and rotation mechanisms. |
 | 05 | **Threat Intel & CVE Engines** | [`docs/05_CVE_AND_EXPLOIT_ENGINES.md`](05_CVE_AND_EXPLOIT_ENGINES.md) | NVD NIST, CVE.org, OSV DB, Tavily search, Exploit-DB, PacketStorm, GitHub scraper, and semantic similarity scoring. |
 | 06 | **Asset Discovery & Scanning** | [`docs/06_ASSET_CRITICALITY_AND_RECON.md`](06_ASSET_CRITICALITY_AND_RECON.md) | Passive domain recon, DNS resolver, Nmap scan engine, IP intelligence (Shodan/AbuseIPDB), and role inference. |
 | 07 | **Frontend Architecture** | [`docs/07_FRONTEND_APPLICATION.md`](07_FRONTEND_APPLICATION.md) | Next.js 15 App Router, React 18, Tailwind CSS, Zustand stores, WebSocket listener, and dynamic route hierarchy. |
-| 08 | **Database & Caching Schema** | [`docs/08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md) | SQLite tables, schemas, relations, JSON caching layer, and Redis task queues. |
+| 08 | **Database & Caching Schema** | [`docs/08_DATABASE_AND_STORAGE.md`](08_DATABASE_AND_STORAGE.md) | SQLite tables, schemas, relations, JSON caching layer,. |
 | 09 | **Reporting & PPT Automation** | [`docs/09_REPORTING_AND_PPTX.md`](09_REPORTING_AND_PPTX.md) | Excel report enrichment engine (`utils/export_excel.py`), slide-by-slide PowerPoint generation (`vms_ppt/`), and color palettes. |
 | 10 | **Operations & Troubleshooting** | [`docs/10_OPERATIONS_AND_TROUBLESHOOTING.md`](10_OPERATIONS_AND_TROUBLESHOOTING.md) | Production operations, API quota limits, troubleshooting matrix, failure modes, and developer FAQ. |
 

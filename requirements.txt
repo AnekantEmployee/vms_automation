@@ -19,5 +19,4 @@ tavily_python==0.7.11
 fastapi
 uvicorn[standard]
 openpyxl
-redis
 python-multipart

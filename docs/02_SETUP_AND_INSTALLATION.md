@@ -148,7 +148,6 @@ SQLITE_DB_PATH=data/vms.db
 # Local SQLite database file is auto-created at data/vms.db
 
 # Redis Connection URL (For background job queues)
-REDIS_URL=redis://localhost:6379/0
 
 # ==========================================
 # 4. QUALYS INTEGRATION (Optional)
