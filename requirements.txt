@@ -3,13 +3,13 @@ crewai==1.13.0
 langchain_google_genai==4.2.1
 langchain_tavily==0.2.17
 langgraph==1.1.6
-litellm==1.83.3
+litellm
 numpy==2.4.4
 nvdlib==0.8.3
-pandas==3.0.2
-protobuf==7.34.1
+pandas>=1.4.0,<3.0.0
+protobuf>=3.20,<7.0.0
 pydantic~=2.11.9
-python-dotenv==1.2.2
+python-dotenv~=1.1.1
 python_nmap==0.7.1
 python_pptx==1.0.2
 Requests==2.33.1
