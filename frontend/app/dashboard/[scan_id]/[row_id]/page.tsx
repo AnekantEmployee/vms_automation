@@ -3,7 +3,7 @@
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getQualysRow, getExploit, analyseExploit, searchByIp, getAssetDetail, type QualysRow, type QualysRisk, type ExploitResult, type AssetRow } from "@/lib/api";
-import { AssetScanBadge } from "../../page";
+import { AssetScanBadge } from "@/components/AssetScanBadge";
 
 const TH: React.CSSProperties = { fontSize: "10px", color: "#52525b", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, marginBottom: "3px" };
 const VAL: React.CSSProperties = { fontSize: "13px", color: "#a1a1aa" };
@@ -122,8 +122,8 @@ export default function QualysRowDetailPage({ params }: { params: Promise<{ scan
   if (loading) return <div style={{ padding: "48px", color: "#52525b", fontSize: "13px" }}>Loading...</div>;
   if (!row?.result) return <div style={{ padding: "48px", color: "#f87171", fontSize: "13px" }}>Row not found.</div>;
 
-  const r = row.result;
-  const kb = r.kb;
+  const r = row.result as Record<string, any>;
+  const kb = (r.kb ?? {}) as Record<string, any>;
 
   return (
     <div style={{ padding: "36px 40px", width: "100%", boxSizing: "border-box" }}>
@@ -384,7 +384,7 @@ export default function QualysRowDetailPage({ params }: { params: Promise<{ scan
               <div style={{ marginTop: "14px" }}>
                 <div style={TH}>Compliance</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "6px" }}>
-                  {kb.compliance.map((c, i) => (
+                  {kb.compliance.map((c: any, i: number) => (
                     <div key={i} style={{ fontSize: "12px", color: "#71717a", padding: "8px 12px", background: "#111118", borderRadius: "6px" }}>
                       <span style={{ color: "#a1a1aa", fontWeight: 600 }}>{c.type}</span>
                       {c.section ? <span style={{ color: "#52525b" }}> · {c.section}</span> : ""}
@@ -414,7 +414,7 @@ export default function QualysRowDetailPage({ params }: { params: Promise<{ scan
                   </div>
                   <span style={{ fontSize: "13px", color: tc, fontWeight: 700 }}>{score}/10</span>
                 </div>
-                {a.tier_label && <span style={{ fontSize: "11px", padding: "3px 10px", borderRadius: "999px", background: `${tc}18`, color: tc, border: `1px solid ${tc}44`, fontWeight: 600 }}>{a.tier_label as string}</span>}
+                {Boolean(a.tier_label) && <span style={{ fontSize: "11px", padding: "3px 10px", borderRadius: "999px", background: `${tc}18`, color: tc, border: `1px solid ${tc}44`, fontWeight: 600 }}>{a.tier_label as string}</span>}
               </div>
 
               <Grid items={[
@@ -435,8 +435,8 @@ export default function QualysRowDetailPage({ params }: { params: Promise<{ scan
                 ["Max CVSS",           a.max_cvss !== undefined ? String(a.max_cvss) : undefined],
               ]} />
 
-              {a.summary && <TextBlock label="Risk Summary" content={a.summary as string} />}
-              {a.role_reasoning && <TextBlock label="Role Reasoning" content={a.role_reasoning as string} />}
+              {Boolean(a.summary) && <TextBlock label="Risk Summary" content={a.summary as string} />}
+              {Boolean(a.role_reasoning) && <TextBlock label="Role Reasoning" content={a.role_reasoning as string} />}
 
               {(a.risk_factors as string[])?.length > 0 && (
                 <div style={{ marginTop: "14px" }}>
