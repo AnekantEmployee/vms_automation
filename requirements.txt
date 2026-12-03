@@ -8,7 +8,7 @@ numpy==2.4.4
 nvdlib==0.8.3
 pandas==3.0.2
 protobuf==7.34.1
-pydantic==2.12.5
+pydantic~=2.11.9
 python-dotenv==1.2.2
 python_nmap==0.7.1
 python_pptx==1.0.2
@@ -21,6 +21,3 @@ uvicorn[standard]
 openpyxl
 redis
 python-multipart
-
-
-npm run dev -- --hostname 0.0.0.0 --port 3000
