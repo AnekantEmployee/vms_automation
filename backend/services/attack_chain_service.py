@@ -3,11 +3,7 @@ import logging
 import threading
 import traceback
 from crewai import Agent, Task, Crew, Process
-from main_config.llm_manager import (
-    get_master_llm, get_next_llm, _is_rate_limit_error,
-    GROQ_API_KEYS, GEMINI_API_KEYS, GROQ_MODELS, GEMINI_MODELS,
-    USE_GROQ, USE_GEMINI,
-)
+from main_config.llm_manager import get_master_llm, get_next_llm, _is_rate_limit_error
 
 logger = logging.getLogger(__name__)
 
