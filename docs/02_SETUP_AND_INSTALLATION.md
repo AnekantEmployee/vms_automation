@@ -225,12 +225,21 @@ python main.py
 # OpenAPI interactive docs available at http://localhost:8001/docs
 ```
 
-### Starting the Next.js Frontend Development Server
+### Starting the Next.js Frontend
 
+#### Development Mode
 ```bash
 cd frontend
 npm run dev
 # Web application available at http://localhost:3000
+```
+
+#### Production Mode
+```bash
+cd frontend
+npm run build
+npm start
+# Production server available at http://localhost:3000
 ```
 
 ### Starting the Streamlit Orchestrator UI
