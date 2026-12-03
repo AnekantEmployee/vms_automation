@@ -54,7 +54,7 @@ The root layout wraps every route with:
    - **Asset Scanning**: Nmap scans, asset roles, and criticality scores.
    - **CVE Exploitability**: Dedicated exploit intelligence explorer.
    - **Passive Recon**: Domain discovery jobs.
-2. **Global WebSocket Listener** (`components/WSListener.tsx`): Initializes a persistent WebSocket connection to `ws://localhost:8001/ws` on application load. When scanning jobs are running, incoming WebSocket frames automatically update Zustand stores without requiring manual page refreshes.
+2. **Global WebSocket Listener** (`components/WSListener.tsx`): Initializes a persistent WebSocket connection to `ws://localhost:8002/ws` on application load. When scanning jobs are running, incoming WebSocket frames automatically update Zustand stores without requiring manual page refreshes.
 
 ---
 
@@ -128,5 +128,5 @@ npm run build
 # Start production server
 npm run start
 ```
-By default, the frontend binds to port 3000 (`http://localhost:3000`).
+By default, the frontend binds to port 3001 (`http://localhost:3001`).
 

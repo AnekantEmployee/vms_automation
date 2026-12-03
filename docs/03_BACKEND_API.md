@@ -7,7 +7,7 @@ The backend of VMS Automation is built using **FastAPI** (`main.py`) paired with
 ## 1. Application Architecture & Middleware
 
 - **Application Factory**: Instantiated in `main.py` with custom OpenAPI tags (`Scans`, `Assets`, `Exploits`, `Qualys`, `Recon`, `Health`).
-- **CORS Middleware**: Preconfigured to allow access from local and network frontend clients (`http://localhost:3000`, `http://localhost:3001`, and internal IP subnets).
+- **CORS Middleware**: Preconfigured to allow access from local and network frontend clients (`http://localhost:3001`, `http://localhost:3001`, and internal IP subnets).
 - **Service Layering**:
   - `backend/routes/`: Thin controller layer validating payloads with Pydantic.
   - `backend/services/`: Thick orchestration layer managing CrewAI, LangChain, threads, and Excel parsing.

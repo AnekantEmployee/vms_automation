@@ -41,7 +41,7 @@ This documentation suite is organized into 10 dedicated, deep-dive modules store
 
 ```mermaid
 graph TD
-    UI[Next.js 15 Frontend<br/>React 18 + Tailwind + Zustand] -->|REST & WebSockets| API[FastAPI Backend Engine<br/>Uvicorn :8001]
+    UI[Next.js 15 Frontend<br/>React 18 + Tailwind + Zustand] -->|REST & WebSockets| API[FastAPI Backend Engine<br/>Uvicorn :8002]
     Streamlit[Streamlit UI :8502<br/>report.py Orchestrator] -->|Shared Python Core| CoreModules[Core Logic & Agents]
     
     API --> CoreModules
@@ -82,8 +82,8 @@ graph TD
 
 | Command / Script | Description |
 |------------------|-------------|
-| `python main.py` | Starts the production FastAPI server on `http://0.0.0.0:8001`. |
-| `cd frontend && npm run dev` | Runs the Next.js development web UI on `http://localhost:3000`. |
+| `python main.py` | Starts the production FastAPI server on `http://0.0.0.0:8002`. |
+| `cd frontend && npm run dev` | Runs the Next.js development web UI on `http://localhost:3001`. |
 | `streamlit run report.py --server.port 8502` | Runs the Streamlit interactive vulnerability report processing suite. |
 | `python asset_agent.py` | Interactive CLI for standalone Asset Criticality and Risk Scoring. |
 | `python passive_recon.py -d <domain>` | CLI for domain DNS/subdomain passive asset discovery. |

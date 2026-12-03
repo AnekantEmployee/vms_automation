@@ -1,4 +1,4 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
+const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8002";
 
 // ── Asset Scanning ────────────────────────────────────────────────────────────
 
@@ -198,7 +198,7 @@ export function formatSecs(secs: number): string {
 }
 
 export function createWebSocket(jobId: string): WebSocket {
-  const WS = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8001";
+  const WS = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8002";
   return new WebSocket(`${WS}/ws/${jobId}`);
 }
 

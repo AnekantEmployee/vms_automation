@@ -26,7 +26,7 @@ flowchart TD
     end
 
     subgraph API_and_Coordination_Layer
-        API[FastAPI Backend - main.py :8001]
+        API[FastAPI Backend - main.py :8002]
         WS[WebSocket Manager - backend/routes/websocket.py]
         RQ[Redis Job Queue - backend/queue/redis_queue.py]
     end

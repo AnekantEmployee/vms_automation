@@ -9,7 +9,7 @@ No arguments needed — just run:
 
 Optional overrides:
     python inspect_row.py --scan-id <uuid> --row-id <uuid>
-    python inspect_row.py --base-url http://localhost:8001
+    python inspect_row.py --base-url http://localhost:8002
 
 Output saved to:
     output/inspect_row/<scan_id>/<row_id>/
@@ -40,7 +40,7 @@ load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 parser = argparse.ArgumentParser()
 parser.add_argument("--scan-id",  default=None, help="Qualys scan UUID (auto-detected if omitted)")
 parser.add_argument("--row-id",   default=None, help="Qualys row UUID (auto-detected if omitted)")
-parser.add_argument("--base-url", default="http://localhost:8001")
+parser.add_argument("--base-url", default="http://localhost:8002")
 args = parser.parse_args()
 
 BASE = args.base_url.rstrip("/")
