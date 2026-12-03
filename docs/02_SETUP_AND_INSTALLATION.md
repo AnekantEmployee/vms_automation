@@ -8,14 +8,14 @@ This runbook guides a new engineer through setting up the VMS Automation develop
 
 Ensure your host machine or container has the following dependencies installed:
 
-| Tool / Dependency | Minimum Version | Recommended Version | Verification Command | Notes |
-|-------------------|-----------------|---------------------|----------------------|-------|
-| **Python** | 3.10 | 3.11+ | `python --version` | Virtual environment mandatory |
-| **Node.js** | 18.0.0 | 20.x LTS | `node -v` | Required for Next.js frontend |
-| **npm** | 9.0.0 | 10.x | `npm -v` | Installed with Node.js |
-| **Nmap** | 7.90 | 7.94+ | `nmap --version` | Must be added to system PATH |
-| **Redis** *(Optional)* | 6.0 | 7.x | `redis-cli ping` | Needed for background queue |
-| **Git** | 2.30 | Latest | `git --version` | Version control |
+| Tool / Dependency              | Minimum Version | Recommended Version | Verification Command | Notes                         |
+| ------------------------------ | --------------- | ------------------- | -------------------- | ----------------------------- |
+| **Python**               | 3.10            | 3.11+               | `python --version` | Virtual environment mandatory |
+| **Node.js**              | 18.0.0          | 20.x LTS            | `node -v`          | Required for Next.js frontend |
+| **npm**                  | 9.0.0           | 10.x                | `npm -v`           | Installed with Node.js        |
+| **Nmap**                 | 7.90            | 7.94+               | `nmap --version`   | Must be added to system PATH  |
+| **Redis** *(Optional)* | 6.0             | 7.x                 | `redis-cli ping`   | Needed for background queue   |
+| **Git**                  | 2.30            | Latest              | `git --version`    | Version control               |
 
 > [!IMPORTANT]
 > **Windows Users**: Install Nmap using the official Windows installer and ensure `C:\Program Files (x86)\Nmap` is added to your system `PATH`. Python's `python-nmap` module requires the native `nmap.exe` binary.
@@ -24,13 +24,42 @@ Ensure your host machine or container has the following dependencies installed:
 
 ## 2. Repository Setup & Virtual Environment
 
-Clone the repository and prepare the isolated Python virtual environment:
+Clone the repository first:
 
 ```bash
-# Clone the repository
 git clone https://github.com/AnekantEmployee/vms_automation.git
 cd vms_automation
+```
 
+Choose one of the two installation options below:
+
+### Option A: Using `uv` (Recommended — Faster)
+
+```bash
+# Install uv (if not already installed)
+# Windows (PowerShell):
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+# macOS / Linux:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Create virtual environment
+uv venv --python 3.11
+
+# Activate virtual environment
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# Windows (CMD):
+.\.venv\Scripts\activate.bat
+# Linux / macOS:
+source .venv/bin/activate
+
+# Install core dependencies
+uv pip install -r requirements.txt
+```
+
+### Option B: Using Standard `pip`
+
+```bash
 # Create Python virtual environment
 python -m venv venv
 
@@ -145,6 +174,7 @@ npm install
 ```
 
 `frontend/.env.local`:
+
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:8001/api
 NEXT_PUBLIC_WS_URL=ws://localhost:8001/ws
@@ -159,21 +189,27 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJh...
 Verify your environment configuration before running jobs:
 
 ### 1. Database Connection Check
+
 ```bash
 python test_db_connection.py
 ```
+
 *Expected Output: Confirms DNS resolution and successful authentication with Supabase tables.*
 
 ### 2. API Key Quota & Verification Check
+
 ```bash
 python check_api_limit.py
 ```
+
 *Expected Output: Validates which Gemini and Groq keys are active, their remaining quota status, and latency.*
 
 ### 3. Nmap Local Scanner Check
+
 ```bash
 python test_nmap_results.py
 ```
+
 *Expected Output: Tests the parsing of Nmap service banners and XML outputs.*
 
 ---
@@ -181,6 +217,7 @@ python test_nmap_results.py
 ## 6. Running the Applications
 
 ### Starting the FastAPI Backend Service
+
 ```bash
 # From repository root
 python main.py
@@ -189,6 +226,7 @@ python main.py
 ```
 
 ### Starting the Next.js Frontend Development Server
+
 ```bash
 cd frontend
 npm run dev
@@ -196,9 +234,9 @@ npm run dev
 ```
 
 ### Starting the Streamlit Orchestrator UI
+
 ```bash
 # Alternative UI for standalone batch report enrichment
 streamlit run report.py --server.address 0.0.0.0 --server.port 8502
 # UI available at http://localhost:8502
 ```
-

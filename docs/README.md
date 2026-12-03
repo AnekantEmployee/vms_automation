@@ -78,30 +78,7 @@ graph TD
 
 ---
 
-## 4. Quick Setup with `uv` (Recommended)
-
-You can use [`uv`](https://docs.astral.sh/uv/) for fast Python environment creation and dependency installation:
-
-```bash
-# Install uv (if not already installed)
-# Windows (PowerShell):
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-# macOS / Linux:
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Create virtual environment and install dependencies
-uv venv --python 3.11
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
-source .venv/bin/activate
-
-uv pip install -r requirements.txt
-```
-
----
-
-## 5. Key Entry Points & Script Catalog
+## 4. Key Entry Points & Script Catalog
 
 | Command / Script | Description |
 |------------------|-------------|
@@ -117,7 +94,7 @@ uv pip install -r requirements.txt
 
 ---
 
-## 6. Developer Handover Checklist
+## 5. Developer Handover Checklist
 
 When taking over this project, execute this onboarding routine in order:
 - [ ] Read [`01_ARCHITECTURE.md`](01_ARCHITECTURE.md) to understand data flow between UI, API, Supabase, and AI agents.
