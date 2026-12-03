@@ -12,6 +12,7 @@ from backend.services.qualys_service import query_by_qids
 from backend.services.exploit_service import run_exploit_agent
 from backend.db.queries import upsert_cve_exploitability, get_cve_exploitability, get_asset_criticality_by_ip
 from main_config.llm_manager import get_master_llm, get_next_llm, _is_rate_limit_error
+from main_config.mistral_config import MISTRAL_API_KEYS, MISTRAL_MODELS
 
 logger = logging.getLogger(__name__)
 
@@ -449,8 +450,7 @@ def run_risk_agent(row: dict) -> dict:
             verbose=False,
         )
 
-    total_attempts = (len(GROQ_API_KEYS) * len(GROQ_MODELS) if USE_GROQ else 0) + \
-                     (len(GEMINI_API_KEYS) * len(GEMINI_MODELS) if USE_GEMINI else 0)
+    total_attempts = max(1, len(MISTRAL_API_KEYS) * len(MISTRAL_MODELS))
     prefer_groq = True
 
     for attempt in range(max(total_attempts, 1)):

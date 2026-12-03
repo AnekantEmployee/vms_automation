@@ -4,6 +4,7 @@ import threading
 import traceback
 from crewai import Agent, Task, Crew, Process
 from main_config.llm_manager import get_master_llm, get_next_llm, _is_rate_limit_error
+from main_config.mistral_config import MISTRAL_API_KEYS, MISTRAL_MODELS
 
 logger = logging.getLogger(__name__)
 
@@ -187,10 +188,7 @@ def run_attack_chain_agent(ip: str, rows: list[dict]) -> dict:
             verbose=False,
         )
 
-    total_attempts = (
-        (len(GROQ_API_KEYS) * len(GROQ_MODELS) if USE_GROQ else 0) +
-        (len(GEMINI_API_KEYS) * len(GEMINI_MODELS) if USE_GEMINI else 0)
-    )
+    total_attempts = max(1, len(MISTRAL_API_KEYS) * len(MISTRAL_MODELS))
     prefer_groq = True
     result_holder: dict = {}
 
