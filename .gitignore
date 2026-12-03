@@ -79,3 +79,10 @@ desktop.ini
 pip-log.txt
 pip-delete-this-directory.txt
 db.sqlite3
+
+# Local SQLite database
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
