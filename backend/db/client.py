@@ -78,6 +78,14 @@ CREATE TABLE IF NOT EXISTS recon_jobs (
     created_at TEXT,
     completed_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS attack_chains (
+    id TEXT PRIMARY KEY,
+    ip TEXT,
+    total_vulns INTEGER DEFAULT 0,
+    result TEXT,
+    created_at TEXT
+);
 """
 
 
@@ -199,7 +207,7 @@ class _TableQuery:
                 for item in items:
                     row = dict(item)
                     row.setdefault("id", str(uuid.uuid4()))
-                    if self._table in ("asset_scanning", "qualys_scans", "recon_jobs"):
+                    if self._table in ("asset_scanning", "qualys_scans", "recon_jobs", "attack_chains"):
                         row.setdefault("created_at", _now_iso())
                     cols = list(row.keys())
                     placeholders = ", ".join("?" for _ in cols)
